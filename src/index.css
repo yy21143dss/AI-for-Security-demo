@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply antialiased font-sans;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    @apply m-0 min-h-screen bg-slate-950 font-sans text-slate-100;
+    font-synthesis: none;
+  }
+}
+
+/* 深色控制台（左侧栏 + 中间对话区）：强化小字号可读性 */
+@layer components {
+  .dash-dark-chrome {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-synthesis: none;
+  }
+}
+
+/* 细滚动条：更像专业控制台（WebKit + Firefox） */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.25) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.18);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.18);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+/* 报告 Markdown（rehype-raw）：漏洞等级徽章 */
+.report-sev {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.2rem 0.55rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  vertical-align: middle;
+}
+.report-sev--critical {
+  background: rgba(220, 38, 38, 0.22);
+  color: #991b1b;
+  border: 1px solid rgba(248, 113, 113, 0.55);
+}
+.report-sev--high {
+  background: rgba(234, 88, 12, 0.2);
+  color: #9a3412;
+  border: 1px solid rgba(251, 146, 60, 0.5);
+}
